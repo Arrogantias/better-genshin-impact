@@ -430,7 +430,8 @@ public partial class AutoDomainTask : ISoloTask<AutoDomainParam, ResinClaimData>
             _hasBattled = true;
             // 0. 关闭秘境提示
             Logger.LogDebug("0. 关闭秘境提示");
-            await CloseDomainTip();
+            // await CloseDomainTip();          // 禁用关闭秘境提示
+            await Task.Delay(TimeSpan.FromSeconds(5), _ct);   // 等待 5 秒
 
             if (_useComboStrategy)
             {
